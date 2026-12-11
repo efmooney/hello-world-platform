@@ -1,0 +1,29 @@
+{
+  "name": "hello-world-api",
+  "main": "src/entry.py",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["python_workers"],
+
+  "observability": { "enabled": true },
+
+  // Non-secret settings. JWT_SECRET is a secret: set it with `wrangler secret put JWT_SECRET`.
+  "vars": {
+    // Origin of your deployed React site, e.g. https://hello-world-web.<subdomain>.workers.dev
+    "ALLOWED_ORIGIN": "*",
+    // Comma-separated emails that receive the admin role when they register
+    "ADMIN_EMAILS": "",
+    // Dev only: return the email-verification token in the register response.
+    // Keep "false" in production and send the token by email instead (see src/app/email.py).
+    "EXPOSE_VERIFICATION_TOKEN": "false"
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hello-world-db",
+      // Replace with the id printed by: npx wrangler d1 create hello-world-db
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

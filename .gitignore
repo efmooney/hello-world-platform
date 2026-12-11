@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.wrangler/
+.venv/
+__pycache__/
+.pytest_cache/
+python_modules/
+.dev.vars
+.env
+.env.local

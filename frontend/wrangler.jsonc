@@ -1,0 +1,9 @@
+{
+  "name": "hello-world-web",
+  "compatibility_date": "2026-11-01",
+  // Serves the built React app as static assets; unknown paths fall back to index.html
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
