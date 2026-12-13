@@ -48,7 +48,7 @@ jobs:
           VITE_API_URL: ${{ vars.VITE_API_URL }}
 
   deploy-api:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: backend-test
     runs-on: ubuntu-latest
     env:
@@ -73,7 +73,7 @@ jobs:
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
 
   deploy-web:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: frontend-build
     runs-on: ubuntu-latest
     env:
