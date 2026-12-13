@@ -22,7 +22,7 @@
       "binding": "DB",
       "database_name": "hello-world-db",
       // Replace with the id printed by: npx wrangler d1 create hello-world-db
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "database_id": "4a4917ce-ad85-4257-81f8-143ef41db08c",
       "migrations_dir": "migrations"
     }
   ]
