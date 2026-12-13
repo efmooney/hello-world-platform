@@ -1,11 +1,11 @@
 # Hello World Platform
 
-React site + FastAPI APIs with login, running on Cloudflare (Workers + D1), deployed from GitLab.
+React site + FastAPI APIs with login, running on Cloudflare (Workers + D1), deployed from GitHub Actions.
 
 ```
 backend/    FastAPI on a Cloudflare Python Worker, users stored in D1
 frontend/   React (Vite) served as a Cloudflare Worker with static assets
-.gitlab-ci.yml   test -> build -> deploy
+.github/workflows/deploy.yml   test -> build -> deploy
 ```
 
 ## The APIs
@@ -58,17 +58,19 @@ With `EXPOSE_VERIFICATION_TOKEN=true` (set in `.dev.vars.example`) the register 
 
 Backend tests (use SQLite as a stand-in for D1): `cd backend && pip install fastapi pytest httpx && pytest`
 
-## Deploy from GitLab
+## Deploy from GitHub
 
-1. Push this folder to your GitLab repo.
-2. Add CI/CD variables (masked): `CLOUDFLARE_API_TOKEN` (Workers Scripts:Edit + D1:Edit),
-   `CLOUDFLARE_ACCOUNT_ID`, `JWT_SECRET`, `VITE_API_URL`.
-3. Pushes to the default branch run tests, build the site, apply D1 migrations, and deploy both Workers.
+1. In the repo go to Settings > Secrets and variables > Actions and add:
+   - Secrets: `CLOUDFLARE_API_TOKEN` (Workers Scripts:Edit + D1:Edit), `CLOUDFLARE_ACCOUNT_ID`, `JWT_SECRET`
+   - Variable: `VITE_API_URL` (the deployed API URL; not a secret)
+2. Create the D1 database and paste its id into `backend/wrangler.jsonc` (see setup above).
+3. Pushes to `main` run the backend tests, build the site, apply D1 migrations, and deploy both
+   Workers. Pull requests run the tests and build only.
 4. After the first deploy, set `ALLOWED_ORIGIN` in `backend/wrangler.jsonc` to your site's URL
    (replacing `*`) and redeploy.
 
-Order for the very first deploy: deploy the API, copy its URL into `VITE_API_URL`, then
-re-run the pipeline so the site is built against it.
+Order for the very first deploy: deploy the API, copy its URL into the `VITE_API_URL` variable,
+then re-run the workflow so the site is built against it.
 
 ## Before going to production
 
