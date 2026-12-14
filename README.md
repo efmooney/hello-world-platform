@@ -25,6 +25,29 @@ frontend/   React (Vite) served as a Cloudflare Worker with static assets
 
 Interactive docs are at `/docs` on the API Worker.
 
+## Start a new project from this scaffold
+
+`scripts/new_project.py` creates a Cloudflare API token and D1 database, copies this repo,
+creates the new GitHub repo with its secrets, and pushes to deploy.
+
+One-time setup, on your own computer:
+
+1. Install Git, Python 3.8+ and the [GitHub CLI](https://cli.github.com).
+2. `gh auth login`, then `gh auth refresh -s workflow`.
+3. In Cloudflare: My Profile > API Tokens > Create Token > **Create Additional Tokens**. Note your account ID.
+4. `python3 scripts/new_project.py --setup` checks both connections without creating a project.
+
+Later, from the folder where you keep projects:
+
+```bash
+python3 path/to/hello-world-platform/scripts/new_project.py my-app
+```
+
+The Cloudflare token from step 3 can create other tokens. It is saved in
+`~/.config/new-cf-project/`; never commit it or share it.
+
+The steps below are for setting up this repo by hand.
+
 ## One-time Cloudflare setup
 
 ```bash
